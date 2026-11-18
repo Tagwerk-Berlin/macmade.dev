@@ -1,8 +1,17 @@
 export const chronicleEntries = [
   {
+    date: "2026-11-18",
+    label: "18.11.2026",
+    current: true,
+    title: "Das Journal bewahrt Inhaltsvergleiche zu früheren Reviews.",
+    summary:
+      "Vergleichsberichte zeigen, ob sich der damals geprüfte Inhalt im erfassten Umfang verändert hat. Das frühere Urteil bleibt an seinen Prüfstand gebunden.",
+    triggers: ["Technischer Stand", "Tatsächliche Nutzung", "Bewertung durch Codex"],
+  },
+  {
     date: "2026-11-01",
     label: "01.11.2026",
-    current: true,
+    current: false,
     title: "Das Journal wird zum lesbaren Wiedereinstieg und zeigt beobachtete Tokens.",
     summary:
       "Quellengebundener Kontext und Session-Messungen helfen bei der Einordnung; Codeaktualität und exakte Slice-Kosten bleiben offen.",

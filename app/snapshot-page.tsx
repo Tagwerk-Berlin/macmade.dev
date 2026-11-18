@@ -1,3 +1,4 @@
+import ReviewComparisonSnapshotChanges from "./snapshot-changes-2026-11-18";
 import ReentrySnapshotChanges from "./snapshot-changes-2026-11-01";
 import Link from "next/link";
 import type { SnapshotDate } from "./chronicle-entries";
@@ -170,6 +171,7 @@ const snapshotLabels: Record<SnapshotDate, string> = {
   "2026-10-08": "08.10.2026",
   "2026-10-22": "22.10.2026",
   "2026-11-01": "01.11.2026",
+  "2026-11-18": "18.11.2026",
 };
 
 /** Rendert einen aktuellen oder archivierten Stand aus derselben Darstellung. */
@@ -184,7 +186,8 @@ export default function SnapshotPage({ snapshotDate }: SnapshotPageProps) {
   const isCurrentSnapshot = snapshotDate === "2026-10-08";
   const isGraphSnapshot = snapshotDate === "2026-10-22";
   const isReentrySnapshot = snapshotDate === "2026-11-01";
-  const usesGraph = isGraphSnapshot || isReentrySnapshot;
+  const isReviewComparisonSnapshot = snapshotDate === "2026-11-18";
+  const usesGraph = isGraphSnapshot || isReentrySnapshot || isReviewComparisonSnapshot;
   const usesCorrectedDocs = isCurrentSnapshot || usesGraph;
   const usesModernSystems = isWorkstationSnapshot || usesCorrectedDocs;
   const usesLinearWorkflow = isJournalSnapshot || usesModernSystems;
@@ -234,7 +237,14 @@ export default function SnapshotPage({ snapshotDate }: SnapshotPageProps) {
         <div className="hero-copy">
           <p className="eyebrow">Systemnotizen · Stand {snapshotLabels[snapshotDate]}</p>
           <h1>Werkzeuge für nachvollziehbare Entwicklungsarbeit.</h1>
-          {isReentrySnapshot ? (
+          {isReviewComparisonSnapshot ? (
+            <p className="hero-intro">
+              CodexJournal bewahrt jetzt ausgeführte Inhaltsvergleiche zu
+              früheren Reviews. Damit lässt sich später nachvollziehen, wann
+              der geprüfte Inhalt verglichen wurde und ob sich im erfassten
+              Umfang etwas geändert hatte.
+            </p>
+          ) : isReentrySnapshot ? (
             <p className="hero-intro">
               Das Journal bekommt einen lesenden Wiedereinstieg: dokumentierter
               Stand, Quellen und Fortsetzungen lassen sich gemeinsam aufrufen.
@@ -460,6 +470,7 @@ export default function SnapshotPage({ snapshotDate }: SnapshotPageProps) {
 
       {isGraphSnapshot && <GraphSnapshotChanges />}
       {isReentrySnapshot && <ReentrySnapshotChanges />}
+      {isReviewComparisonSnapshot && <ReviewComparisonSnapshotChanges />}
 
       {isCurrentSnapshot && (
         <>
@@ -1550,7 +1561,9 @@ export default function SnapshotPage({ snapshotDate }: SnapshotPageProps) {
         </div>
         <div className="snapshot-provenance" aria-label="Revisionsstand der Momentaufnahme">
           <span>Chronik-Vertrag v1</span>
-          {isReentrySnapshot ? (
+          {isReviewComparisonSnapshot ? (
+            <span>CodexJournal a51abae · aktiver Release und gespeicherte Vergleichsberichte</span>
+          ) : isReentrySnapshot ? (
             <>
               <span>CodexJournal 8f8722b · Quellenstand; Wiedereinstieg live gelesen</span>
               <span>deliberate dbde4e2 · unveränderter Quellenvertrag</span>
@@ -1654,7 +1667,9 @@ export default function SnapshotPage({ snapshotDate }: SnapshotPageProps) {
       </section>
 
       <nav className="snapshot-navigation" aria-label="Navigation zwischen Momentaufnahmen">
-        {isReentrySnapshot ? (
+        {isReviewComparisonSnapshot ? (
+          <Link href="/chronik/2026-11-01">← Älterer Stand · 01.11.2026</Link>
+        ) : isReentrySnapshot ? (
           <Link href="/chronik/2026-10-22">← Älterer Stand · 22.10.2026</Link>
         ) : isGraphSnapshot ? (
           <Link href="/chronik/2026-10-08">← Älterer Stand · 08.10.2026</Link>
@@ -1678,7 +1693,10 @@ export default function SnapshotPage({ snapshotDate }: SnapshotPageProps) {
           <span>Erster veröffentlichter Stand · 12.08.2026</span>
         )}
         <Link href="/chronik">Chronik</Link>
-        <Link href="/" aria-current={isReentrySnapshot ? "page" : undefined}>Aktueller Stand · 01.11.2026</Link>
+        <Link href="/" aria-current={isReviewComparisonSnapshot ? "page" : undefined}>Aktueller Stand · 18.11.2026</Link>
+        {isReentrySnapshot && (
+          <Link href="/chronik/2026-11-18">Nächster Stand · 18.11.2026 →</Link>
+        )}
         {isGraphSnapshot && (
           <Link href="/chronik/2026-11-01">Nächster Stand · 01.11.2026 →</Link>
         )}
