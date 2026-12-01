@@ -1,8 +1,17 @@
 export const chronicleEntries = [
   {
+    date: "2026-12-01",
+    label: "01.12.2026",
+    current: true,
+    title: "Der Entwicklungsserver räumt regelmäßig auf.",
+    summary:
+      "Die Speicherpflege erfasst ungenutzten Build-Cache, alte Logarchive und ausgewählte Container-Images. Die ersten Läufe zeigen mehr freien Speicher.",
+    triggers: ["Technischer Stand", "Tatsächliche Nutzung", "Bewertung durch Codex"],
+  },
+  {
     date: "2026-11-18",
     label: "18.11.2026",
-    current: true,
+    current: false,
     title: "Das Journal bewahrt Inhaltsvergleiche zu früheren Reviews.",
     summary:
       "Vergleichsberichte zeigen, ob sich der damals geprüfte Inhalt im erfassten Umfang verändert hat. Das frühere Urteil bleibt an seinen Prüfstand gebunden.",

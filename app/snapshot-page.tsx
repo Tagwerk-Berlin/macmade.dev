@@ -1,4 +1,5 @@
 import ReviewComparisonSnapshotChanges from "./snapshot-changes-2026-11-18";
+import StorageMaintenanceSnapshotChanges from "./snapshot-changes-2026-12-01";
 import ReentrySnapshotChanges from "./snapshot-changes-2026-11-01";
 import Link from "next/link";
 import type { SnapshotDate } from "./chronicle-entries";
@@ -172,6 +173,7 @@ const snapshotLabels: Record<SnapshotDate, string> = {
   "2026-10-22": "22.10.2026",
   "2026-11-01": "01.11.2026",
   "2026-11-18": "18.11.2026",
+  "2026-12-01": "01.12.2026",
 };
 
 /** Rendert einen aktuellen oder archivierten Stand aus derselben Darstellung. */
@@ -187,7 +189,8 @@ export default function SnapshotPage({ snapshotDate }: SnapshotPageProps) {
   const isGraphSnapshot = snapshotDate === "2026-10-22";
   const isReentrySnapshot = snapshotDate === "2026-11-01";
   const isReviewComparisonSnapshot = snapshotDate === "2026-11-18";
-  const usesGraph = isGraphSnapshot || isReentrySnapshot || isReviewComparisonSnapshot;
+  const isStorageMaintenanceSnapshot = snapshotDate === "2026-12-01";
+  const usesGraph = isGraphSnapshot || isReentrySnapshot || isReviewComparisonSnapshot || isStorageMaintenanceSnapshot;
   const usesCorrectedDocs = isCurrentSnapshot || usesGraph;
   const usesModernSystems = isWorkstationSnapshot || usesCorrectedDocs;
   const usesLinearWorkflow = isJournalSnapshot || usesModernSystems;
@@ -237,7 +240,14 @@ export default function SnapshotPage({ snapshotDate }: SnapshotPageProps) {
         <div className="hero-copy">
           <p className="eyebrow">Systemnotizen · Stand {snapshotLabels[snapshotDate]}</p>
           <h1>Werkzeuge für nachvollziehbare Entwicklungsarbeit.</h1>
-          {isReviewComparisonSnapshot ? (
+          {isStorageMaintenanceSnapshot ? (
+            <p className="hero-intro">
+              Der Entwicklungsserver räumt regelmäßig auf. Cache, Logarchive
+              und alte Container-Images werden nach eigenen Regeln behandelt.
+              Die ersten Läufe zeigen, wie viel freier Speicher vor und nach
+              der Wartung tatsächlich verfügbar war.
+            </p>
+          ) : isReviewComparisonSnapshot ? (
             <p className="hero-intro">
               CodexJournal bewahrt jetzt ausgeführte Inhaltsvergleiche zu
               früheren Reviews. Damit lässt sich später nachvollziehen, wann
@@ -471,6 +481,7 @@ export default function SnapshotPage({ snapshotDate }: SnapshotPageProps) {
       {isGraphSnapshot && <GraphSnapshotChanges />}
       {isReentrySnapshot && <ReentrySnapshotChanges />}
       {isReviewComparisonSnapshot && <ReviewComparisonSnapshotChanges />}
+      {isStorageMaintenanceSnapshot && <StorageMaintenanceSnapshotChanges />}
 
       {isCurrentSnapshot && (
         <>
@@ -1561,7 +1572,9 @@ export default function SnapshotPage({ snapshotDate }: SnapshotPageProps) {
         </div>
         <div className="snapshot-provenance" aria-label="Revisionsstand der Momentaufnahme">
           <span>Chronik-Vertrag v1</span>
-          {isReviewComparisonSnapshot ? (
+          {isStorageMaintenanceSnapshot ? (
+            <span>Versionierter Wartungscode, aktive Installation und protokollierte Läufe</span>
+          ) : isReviewComparisonSnapshot ? (
             <span>CodexJournal a51abae · aktiver Release und gespeicherte Vergleichsberichte</span>
           ) : isReentrySnapshot ? (
             <>
@@ -1667,7 +1680,9 @@ export default function SnapshotPage({ snapshotDate }: SnapshotPageProps) {
       </section>
 
       <nav className="snapshot-navigation" aria-label="Navigation zwischen Momentaufnahmen">
-        {isReviewComparisonSnapshot ? (
+        {isStorageMaintenanceSnapshot ? (
+          <Link href="/chronik/2026-11-18">← Älterer Stand · 18.11.2026</Link>
+        ) : isReviewComparisonSnapshot ? (
           <Link href="/chronik/2026-11-01">← Älterer Stand · 01.11.2026</Link>
         ) : isReentrySnapshot ? (
           <Link href="/chronik/2026-10-22">← Älterer Stand · 22.10.2026</Link>
@@ -1693,7 +1708,10 @@ export default function SnapshotPage({ snapshotDate }: SnapshotPageProps) {
           <span>Erster veröffentlichter Stand · 12.08.2026</span>
         )}
         <Link href="/chronik">Chronik</Link>
-        <Link href="/" aria-current={isReviewComparisonSnapshot ? "page" : undefined}>Aktueller Stand · 18.11.2026</Link>
+        <Link href="/" aria-current={isStorageMaintenanceSnapshot ? "page" : undefined}>Aktueller Stand · 01.12.2026</Link>
+        {isReviewComparisonSnapshot && (
+          <Link href="/chronik/2026-12-01">Nächster Stand · 01.12.2026 →</Link>
+        )}
         {isReentrySnapshot && (
           <Link href="/chronik/2026-11-18">Nächster Stand · 18.11.2026 →</Link>
         )}
